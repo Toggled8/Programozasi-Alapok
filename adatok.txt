@@ -1,0 +1,7 @@
+nev;kor;jegy
+Anna;14;4
+Bence;15;3
+Csilla;14;5
+Dávid;15;4
+Eszter;14;5
+Fanni;15;3

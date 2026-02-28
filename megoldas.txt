@@ -1,0 +1,133 @@
+using System;
+using System.IO;
+
+class Program
+{
+    static void Main(string[] args)
+    {
+        string[] sorok = File.ReadAllLines("adatok.txt");
+
+        // -_-_-_-_-_-_-_-_-_-_-_- 1. feladat -_-_-_-_-_-_-_-_-_-_-_-
+                        //Írd ki az összes tanuló nevét!
+
+        Console.WriteLine("Minden tanuló neve:");
+        for (int i = 1; i < sorok.Length; i++)
+        {
+            string[] resz = sorok[i].Split(';');
+            Console.WriteLine(resz[0]);
+        }
+        Console.WriteLine();
+
+        //-_-_-_-_-_-_-_-_-_-_-_- 2. feladat -_-_-_-_-_-_-_-_-_-_-_-
+                        //Hány tanuló van a listában?
+
+        Console.WriteLine("Hány tanuló van?");
+        Console.WriteLine("Összesen " + (sorok.Length - 1) + " tanuló");
+        Console.WriteLine();
+
+        //-_-_-_-_-_-_-_-_-_-_-_- 3. feladat -_-_-_-_-_-_-_-_-_-_-_-
+                   // Írd ki azok nevét, akik 14 évesek!
+
+        Console.WriteLine("14 éves tanulók:");
+        for (int i = 1; i < sorok.Length; i++)
+        {
+            string[] resz = sorok[i].Split(';');
+            if (resz[1] == "14")
+            {
+                Console.WriteLine(resz[0]);
+            }
+        }
+        Console.WriteLine();
+
+        //-_-_-_-_-_-_-_-_-_-_-_- 4. feladat -_-_-_-_-_-_-_-_-_-_-_-
+                //Írd ki azok nevét, akiknek 5-ös a jegyük!
+
+        Console.WriteLine("5-ös tanulók:");
+        for (int i = 1; i < sorok.Length; i++)
+        {
+            string[] resz = sorok[i].Split(';');
+            if (resz[2] == "5")
+            {
+                Console.WriteLine(resz[0]);
+            }
+        }
+        Console.WriteLine();
+
+        //-_-_-_-_-_-_-_-_-_-_-_- 5. feladat -_-_-_-_-_-_-_-_-_-_-_-
+            //Ki a legidősebb a listában? (csak a nevét írd ki)
+
+        Console.WriteLine("Legidősebb tanuló(k): 15 évesek (Bence, Dávid, Fanni)");
+        Console.WriteLine();
+
+        //-_-_-_-_-_-_-_-_-_-_-_- 6. feladat -_-_-_-_-_-_-_-_-_-_-_-
+                        //Írd ki Bence jegyét!
+
+        Console.WriteLine("Bence jegye:");
+        for (int i = 1; i < sorok.Length; i++)
+        {
+            string[] resz = sorok[i].Split(';');
+            if (resz[0] == "Bence")
+            {
+                Console.WriteLine(resz[2]);
+            }
+        }
+        Console.WriteLine();
+
+        //-_-_-_-_-_-_-_-_-_-_-_- 7. feladat -_-_-_-_-_-_-_-_-_-_-_-
+                            //Van-e 5-ös tanuló?
+
+        Console.WriteLine("Van-e 5-ös?");
+        bool vanOtös = false;
+        for (int i = 1; i < sorok.Length; i++)
+        {
+            string[] resz = sorok[i].Split(';');
+            if (resz[2] == "5")
+            {
+                vanOtös = true;
+                break;
+            }
+        }
+        Console.WriteLine(vanOtös ? "Igen" : "Nem");
+        Console.WriteLine();
+
+        //-_-_-_-_-_-_-_-_-_-_-_- 8. feladat -_-_-_-_-_-_-_-_-_-_-_-
+                        //Hányan vannak 15 évesek?
+
+        int db15 = 0;
+        for (int i = 1; i < sorok.Length; i++)
+        {
+            string[] resz = sorok[i].Split(';');
+            if (resz[1] == "15") db15++;
+        }
+        Console.WriteLine("15 évesek száma: " + db15);
+        Console.WriteLine();
+
+        //-_-_-_-_-_-_-_-_-_-_-_- 9. feladat -_-_-_-_-_-_-_-_-_-_-_-
+            //Írd ki azokat a neveket, akiknek a jegye 4 vagy jobb!
+
+        Console.WriteLine("4-es vagy jobb jegyűek:");
+        for (int i = 1; i < sorok.Length; i++)
+        {
+            string[] resz = sorok[i].Split(';');
+            int jegy = int.Parse(resz[2]);
+            if (jegy >= 4)
+            {
+                Console.WriteLine(resz[0]);
+            }
+        }
+        Console.WriteLine();
+
+        // -_-_-_-_-_-_-_-_-_-_-_- 10. feladat -_-_-_-_-_-_-_-_-_-_-_-
+                //Írd ki az összes nevet és jegyüket egymás mellé!
+
+        Console.WriteLine("Mindenki neve és jegye:");
+        for (int i = 1; i < sorok.Length; i++)
+        {
+            string[] resz = sorok[i].Split(';');
+            Console.WriteLine(resz[0] + " " + resz[2]);
+        }
+
+        Console.WriteLine("\nVége. Nyomj egy billentyűt...");
+        Console.ReadKey();
+    }
+}

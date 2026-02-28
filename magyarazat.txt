@@ -1,0 +1,29 @@
+1. feladat  
+   Minden nevet kiírtam a 0. oszlopból.
+
+2. feladat  
+   A fájl sorainak száma mínusz 1 (fejléc miatt) = tanulók száma.
+
+3. feladat  
+   Ha a 2. oszlop (kor) = "14", akkor kiírtam a nevet.
+
+4. feladat  
+   Ha a 3. oszlop (jegy) = "5", akkor kiírtam a nevet.
+
+5. feladat  
+   Most még nem kerestünk maximumot, csak tudtuk, hogy a legmagasabb kor 15.
+
+6. feladat  
+   Megkerestem, hol van "Bence" a név oszlopban, és kiírtam a jegy oszlopot.
+
+7. feladat  
+   Végigjártam a fájlt, ha találtam "5"-öt, akkor vanOtös = true lett.
+
+8. feladat  
+   Számoltam egy változót (db15), és minden 15-ösnél növeltem +1-el.
+
+9. feladat  
+   A jegyet int-té alakítottam, és ha >= 4, kiírtuk a nevet.
+
+10. feladat  
+   Kiírtam a 0. és a 2. oszlopot minden sorban.
